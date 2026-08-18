@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: remplacer par le domaine officiel
+Sitemap: https://www.espacefroid.ci/sitemap.xml

@@ -1,97 +1,100 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>coder-app-name</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+
+    <!-- ===== SEO LOCAL ===== -->
+    <title>Espace Froid Yamoussoukro | Froid, Climatisation & Maintenance</title>
+    <meta
+      name="description"
+      content="Espace Froid à Yamoussoukro : solutions de froid, climatisation, chambres froides, installation, maintenance et dépannage pour particuliers et professionnels."
     />
-    <style>
-      /* 内联样式确保主题色立即生效，避免闪烁 */
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-      }
-      html.light,
-      html.light body {
-        background-color: #ffffff !important;
-        color: #000000;
-      }
-      html.dark,
-      html.dark body {
-        background-color: #1a1a1a !important;
-        color: #ffffff;
-      }
-    </style>
-    <script>
-      // 在 React 加载前立即设置主题，避免闪烁
-      (function () {
-        const isInIframe = window.self !== window.top;
+    <meta
+      name="keywords"
+      content="Espace Froid Yamoussoukro, climatisation Yamoussoukro, froid Yamoussoukro, frigoriste Yamoussoukro, installation climatisation Yamoussoukro, maintenance climatisation Yamoussoukro, chambre froide Yamoussoukro, froid industriel Yamoussoukro, dépannage climatisation Yamoussoukro"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="CI-YM" />
+    <meta name="geo.placename" content="Yamoussoukro" />
+    <!-- TODO: remplacer par le domaine officiel de l'entreprise -->
+    <link rel="canonical" href="https://www.espacefroid.ci/" />
+    <meta name="theme-color" content="#071A30" />
 
-        function applyThemeToDOM(theme) {
-          document.documentElement.classList.remove("light", "dark");
-          document.documentElement.classList.add(theme);
-          document.documentElement.setAttribute("data-theme", theme);
-        }
+    <!-- ===== OPEN GRAPH ===== -->
+    <meta property="og:type" content="business.business" />
+    <meta property="og:site_name" content="Espace Froid Yamoussoukro" />
+    <meta property="og:title" content="Espace Froid Yamoussoukro | Froid, Climatisation & Maintenance" />
+    <meta
+      property="og:description"
+      content="Installation, maintenance et dépannage de vos équipements frigorifiques et systèmes de climatisation à Yamoussoukro."
+    />
+    <meta property="og:locale" content="fr_CI" />
+    <meta property="og:url" content="https://www.espacefroid.ci/" />
+    <!-- TODO: héberger l'image sur le domaine officiel -->
+    <meta
+      property="og:image"
+      content="https://image.qwenlm.ai/generated-images/d947492e-cb61-495b-8a19-65884d961e2f/_result.png"
+    />
+    <meta property="business:contact_data:street_address" content="Quartier Habitat, Rond-point du Château" />
+    <meta property="business:contact_data:locality" content="Yamoussoukro" />
+    <meta property="business:contact_data:country_name" content="Côte d'Ivoire" />
 
-        if (isInIframe) {
-          // 监听父窗口主动推送的主题消息
-          window.addEventListener("message", function (event) {
-            if (event.data && typeof event.data.theme === "string") {
-              const theme = event.data.theme;
-              if (theme === "light" || theme === "dark") {
-                applyThemeToDOM(theme);
-              }
-            }
-          });
-        } else {
-          // 非 iframe 环境，使用默认 light 主题
-          applyThemeToDOM("light");
-        }
-      })();
-    </script>
-      <script>
-      (function () {
-        if (window.self === window.top) return;
-        var reported = {};
-        window.addEventListener("error", function (event) {
-          // 资源加载失败的 error 事件没有 message，此处仅上报 JS 运行时错误
-          if (!event || !event.message) return;
-          var key =
-            event.message + "|" + (event.filename || "") + "|" + (event.lineno || 0);
-          if (reported[key]) return; // 相同错误只上报一次，避免渲染循环刷屏
-          reported[key] = true;
-          try {
-            window.parent.postMessage(
-              {
-                type: "sandbox-runtime-error",
-                payload: {
-                  message: String(event.message).slice(0, 500),
-                  filename: event.filename || "",
-                  lineno: event.lineno || 0,
-                  colno: event.colno || 0,
-                  stack:
-                    event.error && event.error.stack
-                      ? String(event.error.stack).slice(0, 2000)
-                      : ""
-                }
-              },
-              "*"
-            );
-          } catch (e) {
-            /* 上报失败不影响页面运行 */
-          }
-        });
-      })();
+    <!-- ===== TWITTER CARD ===== -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Espace Froid Yamoussoukro | Froid, Climatisation & Maintenance" />
+    <meta
+      name="twitter:description"
+      content="Espace Froid à Yamoussoukro : solutions de froid, climatisation, chambres froides, installation, maintenance et dépannage."
+    />
+    <meta
+      name="twitter:image"
+      content="https://image.qwenlm.ai/generated-images/d947492e-cb61-495b-8a19-65884d961e2f/_result.png"
+    />
+
+    <!-- ===== FAVICON & FONTS ===== -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ===== DONNÉES STRUCTURÉES (Schema.org HVACBusiness / LocalBusiness) ===== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["HVACBusiness", "LocalBusiness"],
+        "name": "Espace Froid",
+        "alternateName": "Espace Froid Yamoussoukro",
+        "description": "Spécialiste du froid et de la climatisation à Yamoussoukro : installation et maintenance de groupes frigorifiques (monoblocs, splits, armoires, centrales), chambres froides, dépannage et fourniture d'équipements frigorifiques.",
+        "url": "https://www.espacefroid.ci/",
+        "telephone": "PHONE_NUMBER",
+        "email": "EMAIL_ADDRESS",
+        "image": "https://image.qwenlm.ai/generated-images/d947492e-cb61-495b-8a19-65884d961e2f/_result.png",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Quartier Habitat, Rond-point du Château",
+          "addressLocality": "Yamoussoukro",
+          "postalCode": "BP 144",
+          "addressCountry": "CI"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Yamoussoukro" }
+        ],
+        "knowsAbout": [
+          "Climatisation",
+          "Froid industriel",
+          "Chambres froides",
+          "Groupes frigorifiques",
+          "Maintenance frigorifique"
+        ]
+      }
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
