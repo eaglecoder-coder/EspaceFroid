@@ -1,4 +1,4 @@
-import { BrainCircuit, MapPin, Timer, Briefcase, type LucideIcon } from "lucide-react";
+import { BrainCircuit, Briefcase, MapPin, Timer, type LucideIcon } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -26,42 +26,41 @@ const REASONS: Reason[] = [
   },
   {
     icon: Briefcase,
-    title: "Solutions professionnelles",
+    title: "Solutions adaptées",
     text: "Des solutions adaptées aux besoins des particuliers comme des professionnels.",
   },
 ];
 
+/** Composition éditoriale légère : grand numéro, titre, description, icône discrète. */
 export default function WhyUs() {
   return (
-    <section id="pourquoi" className="relative bg-ice-100 py-24 lg:py-28">
+    <section id="pourquoi" className="relative bg-background py-16 sm:py-20 lg:py-[120px]">
       <div className="mx-auto w-full max-w-7xl px-5 lg:px-8">
         <SectionHeading
           eyebrow="03 — Nos engagements"
-          title="Pourquoi choisir Espace Froid ?"
+          title="Pourquoi faire confiance à Espace Froid ?"
           subtitle="Une approche sérieuse du froid et de la climatisation, au service de vos installations."
         />
 
-        <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-x-14 gap-y-12 sm:grid-cols-2">
           {REASONS.map((reason, i) => {
             const Icon = reason.icon;
             return (
-              <Reveal key={reason.title} delay={i * 110}>
-                <article className="group relative border-t-2 border-night-900/10 pt-7 transition-colors duration-300 hover:border-frost-500">
-                  {/* Numéro en creux */}
+              <Reveal key={reason.title} delay={(i % 2) * 100}>
+                <article className="group flex gap-6 border-t border-ice-200 pt-7 transition-colors duration-200 sm:gap-8">
                   <span
-                    className="pointer-events-none absolute -top-6 right-0 font-display text-[64px] font-bold leading-none text-night-900/[0.06] transition-colors duration-300 group-hover:text-frost-500/15"
+                    className="font-display text-5xl font-bold leading-none text-primary/[0.09] transition-colors duration-200 group-hover:text-frost-500/60 sm:text-6xl"
                     aria-hidden="true"
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-md bg-night-900 text-frost-400 transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-frost-500 group-hover:text-night-900 group-hover:shadow-[0_12px_28px_rgb(43_212_244/0.35)]">
-                    <Icon className="h-6 w-6" strokeWidth={1.8} />
-                  </span>
-                  <h3 className="mt-5 font-display text-lg font-semibold text-night-900">
-                    <span className="mr-2 font-bold text-frost-700">{String(i + 1).padStart(2, "0")}</span>
-                    {reason.title}
-                  </h3>
-                  <p className="mt-2.5 leading-relaxed text-steel-600">{reason.text}</p>
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <h3 className="font-display text-xl font-semibold text-primary-dark">{reason.title}</h3>
+                      <Icon className="h-5 w-5 text-steel-400 transition-colors duration-200 group-hover:text-frost-700" strokeWidth={1.9} />
+                    </div>
+                    <p className="mt-2.5 max-w-[460px] leading-relaxed text-muted">{reason.text}</p>
+                  </div>
                 </article>
               </Reveal>
             );

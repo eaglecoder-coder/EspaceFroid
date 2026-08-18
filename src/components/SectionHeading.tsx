@@ -26,8 +26,8 @@ export default function SectionHeading({ eyebrow, title, subtitle, dark, classNa
       </Reveal>
       <Reveal delay={90}>
         <h2
-          className={`mt-4 font-display text-3xl font-bold leading-[1.08] sm:text-4xl lg:text-[2.75rem] ${
-            dark ? "text-white" : "text-night-900"
+          className={`mt-4 font-display text-3xl font-bold leading-[1.08] sm:text-4xl lg:text-[44px] ${
+            dark ? "text-white" : "text-primary-dark"
           }`}
         >
           {title}
@@ -35,7 +35,7 @@ export default function SectionHeading({ eyebrow, title, subtitle, dark, classNa
       </Reveal>
       {subtitle && (
         <Reveal delay={170}>
-          <p className={`mt-4 text-lg leading-relaxed ${dark ? "text-ice-200/70" : "text-steel-600"}`}>
+          <p className={`mt-4 max-w-[640px] text-lg leading-relaxed ${dark ? "text-ice-200/70" : "text-steel-600"}`}>
             {subtitle}
           </p>
         </Reveal>

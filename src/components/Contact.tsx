@@ -104,34 +104,28 @@ export default function Contact() {
     });
   }
 
-  const inputClass =
-    "w-full rounded-md border border-ice-200 bg-ice-50 px-4 py-3.5 text-night-900 placeholder:text-steel-400 transition-all duration-300 focus:border-frost-600 focus:bg-white focus:shadow-[0_0_0_4px_rgb(43_212_244/0.14)] focus:outline-none";
+  const fieldClass =
+    "w-full rounded-lg border border-ice-200 bg-ice-50 px-4 py-3.5 text-primary-dark placeholder:text-steel-400 transition-all duration-200 hover:border-ice-200 focus:border-frost-600 focus:bg-surface focus:shadow-[0_0_0_4px_rgb(43_212_244/0.14)] focus:outline-none";
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-white py-24 lg:py-28">
-      <div
-        className="absolute -right-40 top-0 h-[420px] w-[420px] rounded-full bg-frost-500/[0.07] blur-[110px]"
-        aria-hidden="true"
-      />
+    <section id="contact" className="relative overflow-hidden bg-surface py-16 sm:py-20 lg:py-[120px]">
+      <div className="absolute -right-40 top-0 h-[380px] w-[380px] rounded-full bg-frost-500/[0.06] blur-[110px]" aria-hidden="true" />
       <div className="relative mx-auto w-full max-w-7xl px-5 lg:px-8">
         <SectionHeading
-          eyebrow="07 — Contact"
+          eyebrow="06 — Contact"
           title="Parlons de votre projet"
           subtitle="Décrivez votre besoin : installation, maintenance, dépannage ou fourniture d'équipements frigorifiques."
         />
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          {/* ---- Coordonnées ---- */}
+        <div className="mt-12 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          {/* ---- Coordonnées à gauche ---- */}
           <Reveal direction="left">
-            <div className="relative overflow-hidden rounded-lg bg-night-900 p-8 sm:p-10">
+            <div className="relative h-full overflow-hidden rounded-[20px] bg-primary-dark p-7 sm:p-9">
               <div className="grid-lines-dark absolute inset-0" aria-hidden="true" />
-              <div
-                className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-frost-600/15 blur-[80px]"
-                aria-hidden="true"
-              />
-              <div className="relative">
+              <div className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-frost-600/12 blur-[80px]" aria-hidden="true" />
+              <div className="relative flex h-full flex-col">
                 <h3 className="font-display text-xl font-semibold text-white">Nos coordonnées</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ice-200/60">
+                <p className="mt-2 max-w-[420px] text-sm leading-relaxed text-ice-200/55">
                   Espace Froid — {company.city}, {company.country}. Intervention à {company.city} et dans ses environs.
                 </p>
 
@@ -140,14 +134,16 @@ export default function Contact() {
                     const Icon = item.icon;
                     const inner = (
                       <>
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white/[0.06] text-frost-400 transition-all duration-300 group-hover:bg-frost-500 group-hover:text-night-900">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-frost-400 transition-colors duration-200 group-hover:bg-accent group-hover:text-primary-dark">
                           <Icon className="h-5 w-5" />
                         </span>
                         <span>
-                          <span className="block font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-ice-200/50">
+                          <span className="block font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-ice-200/45">
                             {item.label}
                           </span>
-                          <span className="mt-1 block font-semibold leading-snug text-white">{item.value}</span>
+                          <span className="mt-1 block text-[15px] font-semibold leading-snug text-white">
+                            {item.value}
+                          </span>
                         </span>
                       </>
                     );
@@ -169,23 +165,23 @@ export default function Contact() {
                   })}
                 </ul>
 
-                <p className="mt-9 border-t border-white/10 pt-6 text-[13px] leading-relaxed text-ice-200/50">
+                <p className="mt-auto border-t border-white/10 pt-6 text-[13px] leading-relaxed text-ice-200/45">
                   Les coordonnées téléphoniques et email officielles seront publiées prochainement sur cette page.
                 </p>
               </div>
             </div>
           </Reveal>
 
-          {/* ---- Formulaire ---- */}
-          <Reveal direction="right" delay={120}>
+          {/* ---- Formulaire à droite ---- */}
+          <Reveal direction="right" delay={110}>
             <form
               onSubmit={handleSubmit}
-              className="rounded-lg border border-ice-200 bg-white p-7 shadow-[0_24px_60px_rgb(10_36_64/0.08)] sm:p-9"
+              className="rounded-[20px] border border-ice-200 bg-surface p-7 shadow-[0_18px_48px_rgb(10_36_64/0.07)] sm:p-9"
               aria-label="Formulaire de demande de devis"
             >
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid gap-6 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="nom" className="mb-2 block text-sm font-bold text-night-900">
+                  <label htmlFor="nom" className="mb-2 block text-sm font-bold text-primary-dark">
                     Nom complet <span className="text-frost-700">*</span>
                   </label>
                   <input
@@ -195,11 +191,11 @@ export default function Contact() {
                     required
                     autoComplete="name"
                     placeholder="Votre nom"
-                    className={inputClass}
+                    className={fieldClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="telephone" className="mb-2 block text-sm font-bold text-night-900">
+                  <label htmlFor="telephone" className="mb-2 block text-sm font-bold text-primary-dark">
                     Téléphone <span className="text-frost-700">*</span>
                   </label>
                   <input
@@ -209,11 +205,11 @@ export default function Contact() {
                     required
                     autoComplete="tel"
                     placeholder="+225 …"
-                    className={inputClass}
+                    className={fieldClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="mb-2 block text-sm font-bold text-night-900">
+                  <label htmlFor="email" className="mb-2 block text-sm font-bold text-primary-dark">
                     Email
                   </label>
                   <input
@@ -222,14 +218,14 @@ export default function Contact() {
                     type="email"
                     autoComplete="email"
                     placeholder="vous@exemple.ci"
-                    className={inputClass}
+                    className={fieldClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="besoin" className="mb-2 block text-sm font-bold text-night-900">
+                  <label htmlFor="besoin" className="mb-2 block text-sm font-bold text-primary-dark">
                     Type de besoin <span className="text-frost-700">*</span>
                   </label>
-                  <select id="besoin" name="besoin" required defaultValue="" className={inputClass}>
+                  <select id="besoin" name="besoin" required defaultValue="" className={fieldClass}>
                     <option value="" disabled>
                       Sélectionnez…
                     </option>
@@ -241,7 +237,7 @@ export default function Contact() {
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="message" className="mb-2 block text-sm font-bold text-night-900">
+                  <label htmlFor="message" className="mb-2 block text-sm font-bold text-primary-dark">
                     Message <span className="text-frost-700">*</span>
                   </label>
                   <textarea
@@ -250,25 +246,25 @@ export default function Contact() {
                     required
                     rows={5}
                     placeholder="Décrivez votre projet ou votre besoin : type d'équipement, superficie, panne constatée…"
-                    className={`${inputClass} resize-none`}
+                    className={`${fieldClass} resize-none`}
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="group mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-night-900 px-7 py-4 font-display text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-night-800 hover:shadow-[0_16px_40px_rgb(7_26_48/0.35)] sm:w-auto"
+                className="group mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-[11px] bg-primary px-7 py-4 font-display text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-[0_14px_34px_rgb(7_26_48/0.3)] active:translate-y-0 sm:w-auto"
               >
                 Envoyer ma demande
-                <Send className="h-4.5 w-4.5 text-frost-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                <Send className="h-4.5 w-4.5 text-frost-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
               </button>
 
               <div aria-live="polite">
                 {status && (
                   <p
-                    className={`mt-4 rounded-md border px-4 py-3 text-sm font-medium ${
+                    className={`mt-4 rounded-lg border px-4 py-3 text-sm font-medium ${
                       status.type === "success"
-                        ? "border-frost-500/40 bg-frost-400/10 text-night-800"
+                        ? "border-frost-500/40 bg-frost-400/10 text-primary"
                         : status.type === "error"
                           ? "border-red-300 bg-red-50 text-red-800"
                           : "border-ice-200 bg-ice-50 text-steel-600"

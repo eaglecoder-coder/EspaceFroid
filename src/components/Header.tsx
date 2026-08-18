@@ -14,11 +14,11 @@ const NAV_ITEMS = [
 
 const SECTION_IDS = NAV_ITEMS.map((i) => i.href.slice(1));
 
-/** Flocon Espace Froid — logo maison, dessiné en SVG. */
-export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
+/** Symbole maison — flux d'air / froid, dessiné en SVG. */
+export function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true" fill="none">
-      <rect width="64" height="64" rx="14" className="fill-night-700" />
+      <rect width="64" height="64" rx="16" className="fill-night-700" />
       <g stroke="var(--color-frost-400)" strokeWidth="4" strokeLinecap="round">
         <path d="M32 12v40" />
         <path d="M14.7 22l34.6 20" />
@@ -34,7 +34,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("accueil");
 
-  /* Header compact au scroll */
+  /* Transparent sur le hero → opaque + blur + bordure au scroll (250ms) */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
     onScroll();
@@ -42,7 +42,7 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* Scrollspy : souligne la section visible dans la navigation */
+  /* Scrollspy */
   useEffect(() => {
     const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null
@@ -71,13 +71,13 @@ export default function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/10 bg-night-900/90 py-2.5 shadow-[0_8px_30px_rgb(4_13_26/0.45)] backdrop-blur-md"
-          : "bg-transparent py-5"
+          ? "border-b border-white/10 bg-primary-dark/90 py-2.5 shadow-[0_8px_28px_rgb(4_13_26/0.4)] backdrop-blur-md"
+          : "border-b border-transparent bg-transparent py-5"
       }`}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
-        {/* Logo */}
-        <a href="#accueil" className="group flex items-center gap-3" aria-label="Espace Froid — retour à l'accueil">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 lg:px-8">
+        {/* Logo — gauche */}
+        <a href="#accueil" className="flex items-center gap-3 justify-self-start" aria-label="Espace Froid — retour à l'accueil">
           <LogoMark className={`transition-all duration-300 ${scrolled ? "h-9 w-9" : "h-11 w-11"}`} />
           <span className="font-display leading-none">
             <span className="block text-[15px] font-bold tracking-[0.14em] text-white">ESPACE FROID</span>
@@ -87,13 +87,13 @@ export default function Header() {
           </span>
         </a>
 
-        {/* Navigation desktop */}
-        <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
+        {/* Navigation — centrée */}
+        <nav aria-label="Navigation principale" className="hidden items-center gap-1 justify-self-center lg:flex">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`relative rounded-md px-3.5 py-2 text-[14px] font-semibold transition-colors ${
+              className={`relative rounded-lg px-3.5 py-2 text-[14px] font-semibold transition-colors duration-200 ${
                 active === item.href.slice(1) ? "text-frost-400" : "text-ice-200/80 hover:text-white"
               }`}
             >
@@ -108,25 +108,25 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* CTA desktop */}
-        <div className="hidden items-center gap-3 lg:flex">
+        {/* CTA — droite, dominant */}
+        <div className="hidden justify-self-end lg:block">
           <a
             href="#contact"
-            className="group inline-flex items-center gap-2 rounded-md bg-frost-500 px-5 py-2.5 font-display text-sm font-semibold text-night-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-frost-400 hover:shadow-[0_10px_30px_rgb(43_212_244/0.35)]"
+            className="group inline-flex items-center gap-2 rounded-[11px] bg-accent px-5 py-2.5 font-display text-sm font-semibold text-primary-dark transition-all duration-200 hover:-translate-y-0.5 hover:bg-frost-400 hover:shadow-[0_10px_26px_rgb(43_212_244/0.35)]"
           >
             Demander un devis
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
         </div>
 
         {/* Actions mobiles */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 justify-self-end lg:hidden">
           <a
             href={links.whatsapp()}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Contacter Espace Froid sur WhatsApp"
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-white/15 bg-white/5 text-frost-300 transition-colors hover:bg-white/10"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-frost-300 transition-colors duration-200 hover:bg-white/10"
           >
             <WhatsAppIcon className="h-5 w-5" />
           </a>
@@ -135,7 +135,7 @@ export default function Header() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white transition-colors duration-200 hover:bg-white/10"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -155,10 +155,10 @@ export default function Header() {
               key={item.href}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className={`flex items-center justify-between border-b border-white/8 py-4 font-display text-2xl font-semibold text-white transition-all duration-500 ${
+              className={`flex min-h-[56px] items-center justify-between border-b border-white/8 py-4 font-display text-2xl font-semibold text-white transition-all duration-500 ${
                 menuOpen ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
               }`}
-              style={{ transitionDelay: menuOpen ? `${80 + i * 55}ms` : "0ms" }}
+              style={{ transitionDelay: menuOpen ? `${70 + i * 50}ms` : "0ms" }}
             >
               {item.label}
               <ArrowRight className="h-5 w-5 text-frost-400" />
@@ -169,12 +169,12 @@ export default function Header() {
           className={`mt-auto grid gap-3 transition-all duration-500 ${
             menuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
           }`}
-          style={{ transitionDelay: menuOpen ? "420ms" : "0ms" }}
+          style={{ transitionDelay: menuOpen ? "380ms" : "0ms" }}
         >
           <a
             href="#contact"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center justify-center gap-2 rounded-md bg-frost-500 px-5 py-4 font-display text-base font-semibold text-night-900"
+            className="flex min-h-[56px] items-center justify-center gap-2 rounded-[11px] bg-accent px-5 py-4 font-display text-base font-semibold text-primary-dark"
           >
             Demander un devis <ArrowRight className="h-4 w-4" />
           </a>
@@ -183,7 +183,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center justify-center gap-2 rounded-md border border-frost-400/40 bg-frost-400/10 px-5 py-4 font-display text-base font-semibold text-frost-300"
+            className="flex min-h-[56px] items-center justify-center gap-2 rounded-[11px] border border-frost-400/40 bg-frost-400/10 px-5 py-4 font-display text-base font-semibold text-frost-300"
           >
             <WhatsAppIcon className="h-5 w-5" /> Contacter sur WhatsApp
           </a>

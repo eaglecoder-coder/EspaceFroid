@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
-/** Schémas techniques dessinés sur mesure pour chaque système. */
+/** Schémas techniques dessinés sur mesure — esprit interface industrielle. */
 function SystemDiagram({ type }: { type: string }) {
   const common = {
     viewBox: "0 0 64 64",
@@ -78,17 +78,17 @@ const SYSTEMS = [
   {
     type: "split",
     name: "Split",
-    text: "Unités murales pour le confort thermique des pièces de vie, bureaux et commerces.",
+    text: "Unités murales pour le confort des pièces de vie, bureaux et commerces.",
   },
   {
     type: "monobloc",
     name: "Monobloc",
-    text: "Systèmes compacts adaptés aux espaces nécessitant une solution tout-en-un.",
+    text: "Systèmes compacts pour les espaces nécessitant une solution tout-en-un.",
   },
   {
     type: "armoire",
     name: "Armoire de climatisation",
-    text: "Armoires de climatisation pour locaux techniques et espaces professionnels.",
+    text: "Armoires adaptées aux locaux techniques et espaces professionnels.",
   },
   {
     type: "centrale",
@@ -109,41 +109,39 @@ const SYSTEMS = [
 
 export default function Expertise() {
   return (
-    <section id="expertise" className="noise relative overflow-hidden bg-night-900 py-24 lg:py-28">
+    <section id="expertise" className="noise relative overflow-hidden bg-primary-dark py-16 sm:py-20 lg:py-[120px]">
       <div className="grid-lines-dark absolute inset-0" aria-hidden="true" />
-      <div
-        className="absolute -right-32 -top-24 h-[460px] w-[460px] rounded-full bg-frost-600/12 blur-[120px]"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-night-600/50 blur-[110px]"
-        aria-hidden="true"
-      />
+      <div className="absolute -right-32 -top-24 h-[420px] w-[420px] rounded-full bg-frost-600/10 blur-[120px]" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
         <SectionHeading
           dark
-          eyebrow="04 — Expertise"
+          eyebrow="02 — Expertise"
           title="Une expertise au service de vos installations"
           subtitle="Espace Froid intervient sur différents types de systèmes frigorifiques et de climatisation — de l'installation à la maintenance."
         />
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Grille numérotée 01–06 */}
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SYSTEMS.map((system, i) => (
-            <Reveal key={system.name} delay={(i % 3) * 100}>
-              <article className="group relative h-full rounded-lg border border-white/10 bg-white/[0.035] p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-frost-400/50 hover:bg-white/[0.06] hover:shadow-[0_24px_60px_rgb(4_13_26/0.5)]">
-                {/* Nœud technique */}
-                <span
-                  className="absolute right-5 top-5 h-2 w-2 rounded-full bg-frost-500/40 transition-all duration-300 group-hover:bg-frost-400 group-hover:shadow-[0_0_12px_rgb(43_212_244/0.9)]"
-                  aria-hidden="true"
-                />
-                <div className="text-frost-400/90 transition-colors duration-300 group-hover:text-frost-300">
-                  <SystemDiagram type={system.type} />
+            <Reveal key={system.name} delay={(i % 3) * 90}>
+              <article className="group relative h-full rounded-2xl border border-white/10 bg-white/[0.035] p-7 transition-all duration-200 hover:-translate-y-1 hover:border-frost-400/40 hover:bg-white/[0.06]">
+                <div className="flex items-start justify-between">
+                  <span className="text-frost-400/90 transition-colors duration-200 group-hover:text-frost-300">
+                    <SystemDiagram type={system.type} />
+                  </span>
+                  {/* Numéro accentué au survol */}
+                  <span
+                    className="font-display text-3xl font-bold text-white/15 transition-colors duration-200 group-hover:text-frost-400"
+                    aria-hidden="true"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 </div>
                 <h3 className="mt-5 font-display text-xl font-semibold text-white">{system.name}</h3>
-                <p className="mt-2.5 leading-relaxed text-ice-200/65">{system.text}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-ice-200/60">{system.text}</p>
                 <span
-                  className="mt-5 block h-px w-10 bg-frost-500/40 transition-all duration-500 group-hover:w-full group-hover:bg-frost-400/60"
+                  className="mt-5 block h-px w-10 bg-frost-500/30 transition-all duration-500 group-hover:w-full group-hover:bg-frost-400/50"
                   aria-hidden="true"
                 />
               </article>
@@ -151,22 +149,23 @@ export default function Expertise() {
           ))}
         </div>
 
-        <Reveal delay={150}>
-          <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-lg border border-white/10 bg-night-800/70 p-7 sm:flex-row sm:items-center sm:p-8">
+        {/* Bandeau cycle de vie */}
+        <Reveal delay={140}>
+          <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-[20px] border border-white/10 bg-night-800/70 p-7 sm:flex-row sm:items-center sm:p-8">
             <p className="max-w-2xl leading-relaxed text-ice-200/80">
               <strong className="font-display font-semibold text-white">
                 Installation • Mise en service • Entretien • Dépannage
               </strong>
-              <span className="mt-1 block text-ice-200/60">
+              <span className="mt-1 block text-[15px] text-ice-200/55">
                 Espace Froid couvre l'ensemble du cycle de vie de vos équipements frigorifiques et de climatisation.
               </span>
             </p>
             <a
               href="#contact"
-              className="group inline-flex shrink-0 items-center gap-2.5 rounded-md bg-frost-500 px-6 py-3.5 font-display text-sm font-semibold text-night-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-frost-400 hover:shadow-[0_12px_34px_rgb(43_212_244/0.4)]"
+              className="group inline-flex shrink-0 items-center gap-2.5 rounded-[11px] bg-accent px-6 py-3.5 font-display text-sm font-semibold text-primary-dark transition-all duration-200 hover:-translate-y-0.5 hover:bg-frost-400 hover:shadow-[0_12px_30px_rgb(43_212_244/0.35)]"
             >
               Demander une intervention
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1.5" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5" />
             </a>
           </div>
         </Reveal>
