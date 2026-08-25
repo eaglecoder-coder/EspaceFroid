@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ESPACE FROID — DESIGN SYSTEM
+   Froid · Expertise · Proximité
+   Typo : Space Grotesk (display) + Manrope (texte)
+   Radius : petits 8px · cartes 16px · blocs 20–24px · boutons 11px
+   ============================================================ */
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Manrope", ui-sans-serif, sans-serif;
+
+  /* — Variables demandées — */
+  --color-primary: #0e3158; /* bleu nuit */
+  --color-primary-dark: #071a30; /* bleu nuit profond */
+  --color-accent: #2bd4f4; /* cyan froid */
+  --color-background: #f4f9fc; /* gris très clair */
+  --color-surface: #ffffff;
+  --color-text: #16233a; /* gris foncé */
+  --color-muted: #5c7189;
+
+  /* — Bleus nuit — */
+  --color-night-950: #040d1a;
+  --color-night-900: #071a30;
+  --color-night-800: #0a2440;
+  --color-night-700: #0e3158;
+  --color-night-600: #14416f;
+  --color-night-500: #1d5389;
+
+  /* — Cyan / froid — */
+  --color-frost-200: #bdeffb;
+  --color-frost-300: #8ce4f9;
+  --color-frost-400: #4fd8f5;
+  --color-frost-500: #2bd4f4;
+  --color-frost-600: #12b3dd;
+  --color-frost-700: #0d8cb0;
+  --color-frost-800: #0b7392;
+
+  /* — Glace / gris — */
+  --color-ice-50: #f4f9fc;
+  --color-ice-100: #e9f2f8;
+  --color-ice-200: #d7e7f1;
+  --color-steel-400: #7d93a8;
+  --color-steel-500: #5c7189;
+  --color-steel-600: #46596f;
+  --color-steel-700: #33445a;
+  --color-steel-900: #16233a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background font-sans text-text antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+}
+
+/* Focus visible accessible */
+:focus-visible {
+  outline: 2px solid var(--color-frost-600);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* ---------- Révélations au scroll (400–700ms, ease-out) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity, transform;
+}
+.reveal-left {
+  transform: translateX(-26px);
+}
+.reveal-right {
+  transform: translateX(26px);
+}
+.reveal-scale {
+  transform: scale(0.96);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Grain très léger ---------- */
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ---------- Grilles techniques en fond ---------- */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(14 49 88 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(14 49 88 / 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.grid-lines-dark {
+  background-image:
+    linear-gradient(to right, rgb(43 212 244 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(43 212 244 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ---------- Schémas techniques (pointillés statiques) ---------- */
+.airflow {
+  stroke-dasharray: 5 7;
+}
+
+/* ---------- Halo respirant du bouton WhatsApp (très subtil) ---------- */
+@keyframes wa-glow {
+  0%,
+  100% {
+    box-shadow: 0 12px 32px rgb(37 211 102 / 0.32);
+  }
+  50% {
+    box-shadow: 0 12px 42px rgb(37 211 102 / 0.5);
+  }
+}
+.wa-glow {
+  animation: wa-glow 4s ease-in-out infinite;
+}
+
+/* ---------- Accessibilité : mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .wa-glow {
+    animation: none !important;
+  }
+}
